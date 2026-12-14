@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Do This First</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <a class="wordmark" href="#top" aria-label="Do This First home">
+        <span>DO</span>
+        <span>THIS</span>
+        <span>FIRST</span>
+      </a>
+    </div>
+
+    <div class="header-center">
+      <p>DEADLINE TRIAGE / PERSONAL USE</p>
+    </div>
+
+    <div class="header-right">
+      <div id="liveDate">—</div>
+      <div id="liveTime">—</div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="availability-section">
+      <div class="section-index">01</div>
+      <div class="availability-copy">
+        <h1>WHAT SHOULD I DO <em>RIGHT NOW?</em></h1>
+        <p>Tell the page how much time you actually have. It will pick one thing—not give you another list to stare at.</p>
+      </div>
+
+      <fieldset class="time-options" aria-label="Available time">
+        <legend>I HAVE</legend>
+        <button type="button" class="time-option" data-minutes="30">30 MIN</button>
+        <button type="button" class="time-option active" data-minutes="60">1 HOUR</button>
+        <button type="button" class="time-option" data-minutes="120">2 HOURS</button>
+        <button type="button" class="time-option" data-minutes="480">ALL NIGHT</button>
+      </fieldset>
+    </section>
+
+    <section class="recommendation-section">
+      <div class="recommendation-kicker">
+        <span>DO THIS FIRST</span>
+        <span id="recommendationCounter">NO. 001</span>
+      </div>
+
+      <div id="recommendationEmpty" class="recommendation-empty hidden">
+        <p class="empty-big">NOTHING TO TRIAGE.</p>
+        <p>Add the thing you are currently pretending does not exist.</p>
+        <button class="text-button" type="button" data-open-form>+ ADD SOMETHING</button>
+      </div>
+
+      <article id="recommendationCard" class="recommendation-card">
+        <div class="recommendation-main">
+          <div class="rec-meta-line">
+            <span id="recUrgency">CRITICAL</span>
+            <span id="recDue">DUE —</span>
+          </div>
+
+          <h2 id="recTitle">ADD YOUR FIRST TASK</h2>
+
+          <div class="rec-details">
+            <div>
+              <span class="data-label">TIME NEEDED</span>
+              <strong id="recEstimate">—</strong>
+            </div>
+            <div>
+              <span class="data-label">IMPORTANCE</span>
+              <strong id="recImportance">—</strong>
+            </div>
+            <div>
+              <span class="data-label">AVOIDANCE</span>
+              <strong id="recAvoidance">—</strong>
+            </div>
+          </div>
+
+          <div class="pressure-meter" aria-label="Priority pressure">
+            <div class="pressure-track">
+              <div id="pressureFill" class="pressure-fill"></div>
+            </div>
+            <div class="pressure-caption">
+              <span>PRESSURE</span>
+              <strong id="pressureValue">0%</strong>
+            </div>
+          </div>
+
+          <p id="recReason" class="rec-reason">Add a task to get a recommendation.</p>
+        </div>
+
+        <div class="recommendation-actions">
+          <button id="startTaskButton" class="action-primary" type="button">START</button>
+          <button id="refuseTaskButton" class="action-secondary" type="button">I REFUSE</button>
+        </div>
+      </article>
+
+      <div id="focusPanel" class="focus-panel hidden">
+        <div class="focus-topline">
+          <span>FOCUS SESSION</span>
+          <button id="closeFocusButton" type="button">×</button>
+        </div>
+        <div id="focusTaskName" class="focus-task-name">—</div>
+        <div id="focusTimer" class="focus-timer">25:00</div>
+        <div class="focus-controls">
+          <button id="pauseTimerButton" type="button">PAUSE</button>
+          <button id="finishTaskButton" type="button">MARK DONE</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="queue-section">
+      <div class="queue-heading">
+        <div>
+          <span class="section-index">02</span>
+          <h2>THE QUEUE</h2>
+        </div>
+
+        <div class="queue-tools">
+          <button id="sortButton" class="small-button" type="button">SORT: PRIORITY</button>
+          <button class="small-button inverted" type="button" data-open-form>+ ADD TASK</button>
+        </div>
+      </div>
+
+      <div class="queue-columns">
+        <section class="queue-column">
+          <header>
+            <span>NEXT</span>
+            <span id="nextCount">00</span>
+          </header>
+          <div id="nextList" class="task-list"></div>
+        </section>
+
+        <section class="queue-column">
+          <header>
+            <span>LATER</span>
+            <span id="laterCount">00</span>
+          </header>
+          <div id="laterList" class="task-list"></div>
+        </section>
+
+        <section class="queue-column">
+          <header>
+            <span>YOU'RE FINE</span>
+            <span id="fineCount">00</span>
+          </header>
+          <div id="fineList" class="task-list"></div>
+        </section>
+      </div>
+
+      <div id="completedSection" class="completed-section">
+        <button id="completedToggle" type="button" aria-expanded="false">
+          <span>COMPLETED</span>
+          <span id="completedCount">00</span>
+        </button>
+        <div id="completedList" class="completed-list hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <button class="floating-add" type="button" data-open-form aria-label="Add task">+</button>
+
+  <dialog id="taskDialog">
+    <form id="taskForm" method="dialog">
+      <div class="form-header">
+        <div>
+          <span id="formMode">NEW ENTRY</span>
+          <h2>ADD TO THE MESS</h2>
+        </div>
+        <button id="closeDialogButton" type="button" aria-label="Close form">×</button>
+      </div>
+
+      <input id="taskId" type="hidden">
+
+      <label class="field full">
+        <span>WHAT?</span>
+        <input id="taskTitle" type="text" maxlength="80" placeholder="Interaction Lab final" required>
+      </label>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>WHEN?</span>
+          <input id="taskDue" type="datetime-local" required>
+        </label>
+
+        <label class="field">
+          <span>HOW LONG?</span>
+          <select id="taskEstimate" required>
+            <option value="15">15 MIN</option>
+            <option value="30">30 MIN</option>
+            <option value="45">45 MIN</option>
+            <option value="60" selected>1 HOUR</option>
+            <option value="90">1.5 HOURS</option>
+            <option value="120">2 HOURS</option>
+            <option value="180">3 HOURS</option>
+            <option value="240">4 HOURS</option>
+            <option value="360">6 HOURS</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="range-field">
+        <span>
+          <b>HOW IMPORTANT?</b>
+          <output id="importanceOutput">3 / 5</output>
+        </span>
+        <input id="taskImportance" type="range" min="1" max="5" step="1" value="3">
+        <div class="range-ends"><span>LOW</span><span>HIGH</span></div>
+      </label>
+
+      <label class="range-field">
+        <span>
+          <b>HOW MUCH ARE YOU AVOIDING IT?</b>
+          <output id="avoidanceOutput">3 / 5</output>
+        </span>
+        <input id="taskAvoidance" type="range" min="1" max="5" step="1" value="3">
+        <div class="range-ends"><span>NOT REALLY</span><span>VERY MUCH</span></div>
+      </label>
+
+      <label class="field full">
+        <span>NOTE TO SELF / OPTIONAL</span>
+        <textarea id="taskNotes" rows="3" maxlength="240" placeholder="What counts as done?"></textarea>
+      </label>
+
+      <div class="form-actions">
+        <button id="deleteTaskButton" class="danger-button hidden" type="button">DELETE</button>
+        <button class="submit-button" type="submit">SAVE TASK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="taskRowTemplate">
+    <article class="task-row">
+      <button class="task-check" type="button" aria-label="Mark complete"></button>
+      <button class="task-content" type="button">
+        <span class="task-title">—</span>
+        <span class="task-subline">—</span>
+      </button>
+      <div class="task-score">00</div>
+    </article>
+  </template>
+
+  <script>
+    // A tiny inline guard so the page remains useful even if app.js is missing.
+    window.addEventListener("error", function (event) {
+      console.warn("Do This First:", event.message);
+    });
+  </script>
+</body>
+</html>
